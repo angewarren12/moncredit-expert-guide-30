@@ -2,24 +2,54 @@ import Header from "@/components/Header";
 import About from "@/components/About";
 import ImageSection from "@/components/ImageSection";
 import Footer from "@/components/Footer";
+import AnimatedSection from "@/components/AnimatedSection";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const AboutPage = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-subtle">
       <Header />
       <main className="pt-20">
-        <div className="container mx-auto px-4 py-16">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-brand-green">
-              Qui sommes-nous ?
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Découvrez notre mission, nos valeurs et notre approche unique de l'accompagnement entrepreneurial.
-            </p>
+        <AnimatedSection animation="fade-in">
+          <div className="container mx-auto px-4 py-16">
+            <div className="text-center mb-12">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-brand-green to-brand-green-light bg-clip-text text-transparent animate-fade-in">
+                Qui sommes-nous ?
+              </h1>
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+                Découvrez notre mission, nos valeurs et notre approche unique de l'accompagnement entrepreneurial.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  size="lg"
+                  onClick={() => navigate('/contact')}
+                  className="bg-gradient-to-r from-brand-green to-brand-green-light hover:shadow-glow transition-all duration-300 hover-lift"
+                >
+                  Nous contacter
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="lg"
+                  onClick={() => navigate('/services')}
+                  className="border-brand-green text-brand-green hover:bg-brand-green hover:text-white transition-all duration-300"
+                >
+                  Découvrir nos services
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
-        <About />
-        <ImageSection />
+        </AnimatedSection>
+        <AnimatedSection animation="slide-up" delay={200}>
+          <About />
+        </AnimatedSection>
+        <AnimatedSection animation="scale-in" delay={300}>
+          <ImageSection />
+        </AnimatedSection>
       </main>
       <Footer />
     </div>
