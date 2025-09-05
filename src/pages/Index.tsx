@@ -1,10 +1,10 @@
 import ModernHeader from "@/components/ModernHeader";
-import VideoHero from "@/components/VideoHero";
+import AccelerateHero from "@/components/AccelerateHero";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import StatsSection from "@/components/StatsSection";
-import TargetAudience from "@/components/TargetAudience";
-import Contact from "@/components/Contact";
+import EnhancedTargetAudience from "@/components/EnhancedTargetAudience";
+import EnhancedContactSection from "@/components/EnhancedContactSection";
 import ModernFooter from "@/components/ModernFooter";
 import SEOHead from "@/components/SEOHead";
 import { organizationSchema } from "@/components/StructuredData";
@@ -19,12 +19,12 @@ const Index = () => {
       />
       <ModernHeader />
       <main>
-        <VideoHero />
+        <AccelerateHero />
         <About />
         <StatsSection />
         <Services />
-        <TargetAudience />
-        <Contact />
+        <EnhancedTargetAudience />
+        <EnhancedContactSection />
       </main>
       <ModernFooter />
     </div>

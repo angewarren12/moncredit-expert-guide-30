@@ -1,8 +1,10 @@
-import Header from "@/components/Header";
+import ModernHeader from "@/components/ModernHeader";
 import About from "@/components/About";
 import ImageSection from "@/components/ImageSection";
-import Footer from "@/components/Footer";
+import TeamSection from "@/components/TeamSection";
+import ModernFooter from "@/components/ModernFooter";
 import AnimatedSection from "@/components/AnimatedSection";
+import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -11,8 +13,12 @@ const AboutPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-subtle">
-      <Header />
+    <div className="min-h-screen bg-gradient-subtle smooth-scroll">
+      <SEOHead 
+        title="Qui sommes-nous ? - Mon Conseiller Crédit"
+        description="Découvrez notre équipe d'experts, notre mission et notre approche unique de l'accompagnement entrepreneurial en Côte d'Ivoire."
+      />
+      <ModernHeader />
       <main className="pt-20">
         <AnimatedSection animation="fade-in">
           <div className="container mx-auto px-4 py-16">
@@ -50,8 +56,11 @@ const AboutPage = () => {
         <AnimatedSection animation="scale-in" delay={300}>
           <ImageSection />
         </AnimatedSection>
+        <AnimatedSection animation="fade-in" delay={400}>
+          <TeamSection />
+        </AnimatedSection>
       </main>
-      <Footer />
+      <ModernFooter />
     </div>
   );
 };
