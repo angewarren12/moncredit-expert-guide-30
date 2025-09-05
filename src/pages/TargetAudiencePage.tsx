@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import ModernHeader from "@/components/ModernHeader";
 import TargetAudience from "@/components/TargetAudience";
 import ImageSection from "@/components/ImageSection";
 import Footer from "@/components/Footer";
@@ -12,7 +12,7 @@ const TargetAudiencePage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <Header />
+      <ModernHeader />
       <main className="pt-20">
         <AnimatedSection animation="fade-in">
           <div className="container mx-auto px-4 py-16">

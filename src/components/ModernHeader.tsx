@@ -9,6 +9,9 @@ const ModernHeader = () => {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  
+  // Détecter si on est sur la page d'accueil
+  const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,19 +42,16 @@ const ModernHeader = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center">
             <button 
               onClick={() => navigateToPage('/')}
-              className="flex items-center space-x-3 hover:opacity-80 transition-opacity"
+              className="hover:opacity-80 transition-opacity"
             >
               <img 
                 src="/LOG.png" 
                 alt="Mon Conseiller Crédit" 
-                className="w-12 h-12 lg:w-14 lg:h-14 object-contain"
+                className="w-24 h-24 lg:w-28 lg:h-28 object-contain"
               />
-              <span className="font-bold text-lg lg:text-2xl text-brand-green">
-                MON CONSEILLER CRÉDIT
-              </span>
             </button>
           </div>
 
@@ -59,16 +59,20 @@ const ModernHeader = () => {
           <nav className="hidden lg:flex items-center space-x-8">
             <button 
               onClick={() => navigateToPage('/')}
-              className={`text-foreground hover:text-brand-green transition-colors font-medium ${
-                location.pathname === '/' ? 'text-brand-green' : ''
+              className={`transition-colors font-medium hover:text-brand-green ${
+                location.pathname === '/' 
+                  ? 'text-brand-green' 
+                  : isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
               }`}
             >
               Accueil
             </button>
             <button 
               onClick={() => navigateToPage('/qui-sommes-nous')}
-              className={`text-foreground hover:text-brand-green transition-colors font-medium ${
-                location.pathname === '/qui-sommes-nous' ? 'text-brand-green' : ''
+              className={`transition-colors font-medium hover:text-brand-green ${
+                location.pathname === '/qui-sommes-nous' 
+                  ? 'text-brand-green' 
+                  : isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
               }`}
             >
               Qui sommes-nous ?
@@ -78,8 +82,10 @@ const ModernHeader = () => {
             <div className="relative group">
               <button 
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
-                className={`flex items-center space-x-1 text-foreground hover:text-brand-green transition-colors font-medium ${
-                  location.pathname.startsWith('/services') ? 'text-brand-green' : ''
+                className={`flex items-center space-x-1 transition-colors font-medium hover:text-brand-green ${
+                  location.pathname.startsWith('/services') 
+                    ? 'text-brand-green' 
+                    : isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
                 }`}
               >
                 <span>Nos services</span>
@@ -105,16 +111,20 @@ const ModernHeader = () => {
             
             <button 
               onClick={() => navigateToPage('/public-cible')}
-              className={`text-foreground hover:text-brand-green transition-colors font-medium ${
-                location.pathname === '/public-cible' ? 'text-brand-green' : ''
+              className={`transition-colors font-medium hover:text-brand-green ${
+                location.pathname === '/public-cible' 
+                  ? 'text-brand-green' 
+                  : isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
               }`}
             >
               Public cible
             </button>
             <button 
               onClick={() => navigateToPage('/contact')}
-              className={`text-foreground hover:text-brand-green transition-colors font-medium ${
-                location.pathname === '/contact' ? 'text-brand-green' : ''
+              className={`transition-colors font-medium hover:text-brand-green ${
+                location.pathname === '/contact' 
+                  ? 'text-brand-green' 
+                  : isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
               }`}
             >
               Contact
@@ -129,7 +139,9 @@ const ModernHeader = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 relative z-50"
+            className={`lg:hidden p-2 relative z-50 transition-colors ${
+              isScrolled ? 'text-foreground' : (isHomePage ? 'text-white' : 'text-foreground')
+            }`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Menu"
           >

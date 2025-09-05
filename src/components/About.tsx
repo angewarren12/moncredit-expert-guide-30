@@ -1,11 +1,46 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Target, Eye, Heart, ArrowRight } from "lucide-react";
+import { Target, Eye, Heart, ArrowRight, Play, Pause, Volume2, VolumeX, Maximize } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useState, useRef } from "react";
 import AnimatedSection from "./AnimatedSection";
 
 const About = () => {
   const navigate = useNavigate();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const toggleFullscreen = () => {
+    if (videoRef.current) {
+      if (!isFullscreen) {
+        videoRef.current.requestFullscreen();
+        setIsFullscreen(true);
+      } else {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
 
   return (
     <section id="qui-sommes-nous" className="py-16 px-4 bg-secondary/30">
@@ -72,6 +107,84 @@ const About = () => {
             </Card>
           </AnimatedSection>
         </div>
+
+        {/* Section Vidéo */}
+        <AnimatedSection animation="fade-in" delay={300}>
+          <div className="mb-16">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl lg:text-3xl font-bold mb-4 text-brand-green">
+                Découvrez Notre Approche
+              </h3>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Regardez comment nous transformons vos projets entrepreneuriaux en succès concrets
+              </p>
+            </div>
+            
+            <div className="relative group max-w-4xl mx-auto">
+              {/* Cadre vert décoratif */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-brand-green to-brand-green-light rounded-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-300"></div>
+              <div className="absolute -inset-2 bg-gradient-to-r from-brand-green to-brand-green-light rounded-2xl opacity-40 group-hover:opacity-50 transition-opacity duration-300"></div>
+              
+              {/* Container vidéo */}
+              <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl">
+                <video
+                  ref={videoRef}
+                  className="w-full h-80 lg:h-96 object-cover"
+                  muted={isMuted}
+                  loop
+                  playsInline
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onError={(e) => console.error('Erreur vidéo:', e)}
+                  poster="/video-poster.jpg"
+                >
+                  <source src="/MONCONSEILLLERCREDIT.mp4" type="video/mp4" />
+                  Votre navigateur ne supporte pas la vidéo.
+                </video>
+                
+                {/* Overlay avec bouton play */}
+                {!isPlaying && (
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <Button
+                      onClick={togglePlay}
+                      className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm border-2 border-white hover:bg-white/30 transition-all duration-300 hover:scale-110"
+                    >
+                      <Play className="h-8 w-8 text-white ml-1" />
+                    </Button>
+                  </div>
+                )}
+
+                {/* Contrôles vidéo */}
+                <div className="absolute bottom-4 right-4 flex space-x-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={togglePlay}
+                    className="backdrop-blur-md bg-black/50 border-white/20 text-white hover:bg-white/20 w-10 h-10 rounded-full"
+                  >
+                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={toggleMute}
+                    className="backdrop-blur-md bg-black/50 border-white/20 text-white hover:bg-white/20 w-10 h-10 rounded-full"
+                  >
+                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={toggleFullscreen}
+                    className="backdrop-blur-md bg-black/50 border-white/20 text-white hover:bg-white/20 w-10 h-10 rounded-full"
+                  >
+                    <Maximize className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
 
         {/* Engagement */}
         <AnimatedSection animation="scale-in" delay={400}>

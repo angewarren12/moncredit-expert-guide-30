@@ -118,16 +118,16 @@ const EnhancedContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-gradient-to-br from-brand-accent via-brand-accent to-brand-green/20">
+    <section id="contact" className="py-12 lg:py-16 bg-gradient-to-br from-brand-green to-brand-green-light text-white">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-white">
-            <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">
               CONTACTEZ-NOUS
             </span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-white/90 max-w-3xl mx-auto">
             Notre équipe d'experts est à votre disposition pour vous accompagner dans votre réussite entrepreneuriale
           </p>
         </div>
@@ -150,7 +150,7 @@ const EnhancedContactSection = () => {
             </div>
 
             {/* Informations de contact */}
-            <div className="bg-black rounded-2xl p-8">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-center space-x-4">
@@ -158,10 +158,10 @@ const EnhancedContactSection = () => {
                       {info.icon}
                     </div>
                     <div>
-                      <p className="text-sm text-gray-400 mb-1">{info.label}</p>
+                      <p className="text-sm text-white/70 mb-1">{info.label}</p>
                       <a
                         href={info.href}
-                        className="text-white hover:text-green-400 transition-colors font-medium"
+                        className="text-white hover:text-white/80 transition-colors font-medium"
                       >
                         {info.value}
                       </a>

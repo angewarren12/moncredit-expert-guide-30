@@ -1,14 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Volume2, VolumeX, Maximize, ArrowRight, TrendingUp, Shield, Target, Zap } from 'lucide-react';
+import { ArrowRight, TrendingUp, Shield, Target, Zap } from 'lucide-react';
 import LazyImage from './LazyImage';
 
 const AccelerateHero = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const slides = [
     {
@@ -41,35 +37,6 @@ const AccelerateHero = () => {
     return () => clearInterval(interval);
   }, [slides.length]);
 
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
-
-  const toggleFullscreen = () => {
-    if (videoRef.current) {
-      if (!isFullscreen) {
-        videoRef.current.requestFullscreen();
-        setIsFullscreen(true);
-      } else {
-        document.exitFullscreen();
-        setIsFullscreen(false);
-      }
-    }
-  };
 
   const scrollToContact = () => {
     const section = document.getElementById('contact');
@@ -88,53 +55,29 @@ const AccelerateHero = () => {
   const currentSlideData = slides[currentSlide];
 
   return (
-    <section id="accueil" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Video Background */}
-      <div className="absolute inset-0 w-full h-full">
-        <video
-          ref={videoRef}
-          className="w-full h-full object-cover"
-          muted={isMuted}
-          loop
-          playsInline
-          autoPlay
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          onError={(e) => console.error('Erreur vidéo:', e)}
-        >
-          <source src="/MONCONSEILLLERCREDIT.mp4" type="video/mp4" />
-          Votre navigateur ne supporte pas la vidéo.
-        </video>
-        
-        {/* Fallback Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-green via-brand-green-light to-brand-green" />
-        
-        {/* Overlay Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-green/30 via-transparent to-brand-green/30" />
-      </div>
+    <section id="accueil" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 bg-gradient-to-br from-brand-green via-white to-brand-green-light">
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center text-white">
+      <div className="relative z-10 container mx-auto px-4 text-center">
         <div className="max-w-6xl mx-auto">
 
           {/* Main Headline - Style de votre image */}
           <div className="mb-8">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black mb-4 leading-tight">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-green-light to-white">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-white to-brand-green">
                 {currentSlideData.title}
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-green-light via-white to-brand-green-light">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-green to-white">
                 {currentSlideData.subtitle}
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-green to-white">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-white to-brand-green">
                 {currentSlideData.description}
               </span>
             </h1>
           </div>
 
           {/* Description */}
-          <p className="text-xl sm:text-2xl lg:text-3xl text-gray-200 mb-12 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl sm:text-2xl lg:text-3xl text-gray-700 mb-12 max-w-4xl mx-auto leading-relaxed">
             MON CONSEILLER CRÉDIT vous accompagne pour devenir bancable, rentable et stratégique 
             à chaque étape de votre développement entrepreneurial.
           </p>
@@ -162,32 +105,32 @@ const AccelerateHero = () => {
 
           {/* Key Benefits - Style moderne */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
+            <div className="backdrop-blur-md bg-white/80 rounded-2xl p-8 border-2 border-brand-green/30 hover:bg-white/90 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col shadow-xl">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <TrendingUp className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white text-center">Rentabilité</h3>
-              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
+              <h3 className="text-2xl font-bold mb-4 text-brand-green text-center">Rentabilité</h3>
+              <p className="text-gray-700 text-lg leading-relaxed text-center flex-grow">
                 Optimisez vos revenus et développez des stratégies financières gagnantes pour maximiser votre profitabilité
               </p>
             </div>
             
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
+            <div className="backdrop-blur-md bg-white/80 rounded-2xl p-8 border-2 border-brand-green/30 hover:bg-white/90 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col shadow-xl">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <Shield className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white text-center">Bancabilité</h3>
-              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
+              <h3 className="text-2xl font-bold mb-4 text-brand-green text-center">Bancabilité</h3>
+              <p className="text-gray-700 text-lg leading-relaxed text-center flex-grow">
                 Structurez vos dossiers pour maximiser vos chances d'obtenir du financement auprès des institutions bancaires
               </p>
             </div>
             
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
+            <div className="backdrop-blur-md bg-white/80 rounded-2xl p-8 border-2 border-brand-green/30 hover:bg-white/90 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col shadow-xl">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <Target className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white text-center">Stratégie</h3>
-              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
+              <h3 className="text-2xl font-bold mb-4 text-brand-green text-center">Stratégie</h3>
+              <p className="text-gray-700 text-lg leading-relaxed text-center flex-grow">
                 Développez une vision claire et des objectifs de croissance durables pour votre entreprise
               </p>
             </div>
@@ -210,33 +153,6 @@ const AccelerateHero = () => {
         </div>
       </div>
 
-      {/* Video Controls */}
-      <div className="absolute bottom-6 right-6 z-20 flex space-x-3">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={togglePlay}
-          className="backdrop-blur-md bg-white/10 border-white/20 text-white hover:bg-white/20 w-12 h-12 rounded-full"
-        >
-          {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={toggleMute}
-          className="backdrop-blur-md bg-white/10 border-white/20 text-white hover:bg-white/20 w-12 h-12 rounded-full"
-        >
-          {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={toggleFullscreen}
-          className="backdrop-blur-md bg-white/10 border-white/20 text-white hover:bg-white/20 w-12 h-12 rounded-full"
-        >
-          <Maximize className="h-5 w-5" />
-        </Button>
-      </div>
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">

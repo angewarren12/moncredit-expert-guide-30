@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import ModernHeader from "@/components/ModernHeader";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
 import ParticleBackground from "@/components/ParticleBackground";
@@ -128,7 +128,7 @@ const CoachingStrategiqueDetailPage = () => {
   return (
     <div className="min-h-screen bg-gradient-subtle relative">
       <ParticleBackground />
-      <Header />
+      <ModernHeader />
       <main className="pt-20 relative z-10">
         {/* Hero Section */}
         <AnimatedSection animation="fade-in">

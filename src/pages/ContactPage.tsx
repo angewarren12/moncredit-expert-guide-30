@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import ModernHeader from "@/components/ModernHeader";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -11,7 +11,7 @@ const ContactPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <Header />
+      <ModernHeader />
       <main className="pt-20">
         <AnimatedSection animation="fade-in">
           <div className="container mx-auto px-4 py-16">

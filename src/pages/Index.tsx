@@ -1,6 +1,7 @@
 import ModernHeader from "@/components/ModernHeader";
 import AccelerateHero from "@/components/AccelerateHero";
 import About from "@/components/About";
+import VideoSection from "@/components/VideoSection";
 import Services from "@/components/Services";
 import StatsSection from "@/components/StatsSection";
 import EnhancedTargetAudience from "@/components/EnhancedTargetAudience";
@@ -21,6 +22,7 @@ const Index = () => {
       <main>
         <AccelerateHero />
         <About />
+        <VideoSection />
         <StatsSection />
         <Services />
         <EnhancedTargetAudience />
