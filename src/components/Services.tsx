@@ -33,7 +33,8 @@ const Services = () => {
         "Gain de temps considérable",
         "Meilleures chances d'obtention de crédit"
       ],
-      color: "from-blue-500 to-blue-600"
+      color: "from-blue-500 to-blue-600",
+      detailPath: "/services/financement-structure"
     },
     {
       icon: TrendingUp,
@@ -49,7 +50,8 @@ const Services = () => {
         "Valorisation du capital",
         "Diversification de vos revenus"
       ],
-      color: "from-green-500 to-green-600"
+      color: "from-green-500 to-green-600",
+      detailPath: "/services/investissement-boursier"
     },
     {
       icon: Target,
@@ -65,7 +67,8 @@ const Services = () => {
         "Prise de décisions efficaces",
         "Croissance maîtrisée et durable"
       ],
-      color: "from-purple-500 to-purple-600"
+      color: "from-purple-500 to-purple-600",
+      detailPath: "/services/coaching-strategique"
     }
   ];
 
@@ -136,7 +139,7 @@ const Services = () => {
                   </div>
 
                   <Button 
-                    onClick={() => navigate('/contact')}
+                    onClick={() => navigate(service.detailPath)}
                     className="w-full bg-gradient-to-r from-brand-green to-brand-green-light hover:shadow-lg transition-all duration-300 mt-auto"
                   >
                     En savoir plus

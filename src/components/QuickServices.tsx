@@ -10,7 +10,8 @@ const services = [
     title: "Financement Structuré",
     description: "Analyse du modèle économique et structuration du dossier financier pour maximiser vos chances d'obtenir du crédit.",
     color: "from-blue-500 to-blue-600",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    detailPath: "/services/financement-structure"
   },
   {
     id: 2,
@@ -18,7 +19,8 @@ const services = [
     title: "Investissement Boursier",
     description: "Mise en place de portefeuilles personnalisés avec accompagnement dans l'analyse et les décisions d'investissement.",
     color: "from-brand-green to-brand-green-light",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    detailPath: "/services/investissement-boursier"
   },
   {
     id: 3,
@@ -26,7 +28,8 @@ const services = [
     title: "Coaching Stratégique",
     description: "Audit stratégique et développement de business model rentable avec accompagnement vision et objectifs.",
     color: "from-purple-500 to-purple-600",
-    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    detailPath: "/services/coaching-strategique"
   }
 ];
 
@@ -83,7 +86,7 @@ const QuickServices = () => {
                   <div className="text-center">
                     <Button 
                       variant="ghost"
-                      onClick={() => navigate('/services')}
+                      onClick={() => navigate(service.detailPath)}
                       className="group-hover:bg-brand-green group-hover:text-white transition-all duration-300"
                     >
                       En savoir plus
