@@ -23,8 +23,8 @@ const Index = () => {
         <AccelerateHero />
         <About />
         <VideoSection />
-        <StatsSection />
         <Services />
+        <StatsSection />
         <EnhancedTargetAudience />
         <EnhancedContactSection />
       </main>

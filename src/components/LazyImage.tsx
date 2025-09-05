@@ -75,8 +75,11 @@ const LazyImage = ({
       )}
       
       {hasError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-500">
-          <span>Image non disponible</span>
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-green/20 to-brand-green-light/20 text-muted-foreground rounded-2xl">
+          <div className="text-center">
+            <div className="text-6xl mb-4">📊</div>
+            <span className="text-lg font-medium">Image non disponible</span>
+          </div>
         </div>
       )}
     </div>

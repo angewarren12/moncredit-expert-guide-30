@@ -23,7 +23,7 @@ const EnhancedTargetAudience = () => {
       title: "Entrepreneurs Débutants",
       icon: <Lightbulb className="h-8 w-8" />,
       description: "Nouveaux entrepreneurs cherchant à structurer leur projet",
-      image: "/target/entrepreneurs-debutants.jpg",
+      image: "/image.png",
       characteristics: [
         "Idée d'entreprise validée",
         "Besoin de financement initial",
@@ -110,11 +110,9 @@ const EnhancedTargetAudience = () => {
         {/* Header avec image de cible */}
         <div className="text-center mb-16">
           <div className="relative inline-block mb-8">
-            <LazyImage
-              src="/target/dartboard-target.jpg"
-              alt="À qui s'adressent nos services"
-              className="w-32 h-32 object-cover rounded-full mx-auto shadow-2xl"
-            />
+            <div className="w-32 h-32 bg-gradient-to-br from-brand-green to-brand-green-light rounded-full mx-auto shadow-2xl flex items-center justify-center">
+              <Target className="h-16 w-16 text-white" />
+            </div>
             <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-brand-green to-brand-green-light rounded-full flex items-center justify-center">
               <Target className="h-5 w-5 text-white" />
             </div>
@@ -234,51 +232,6 @@ const EnhancedTargetAudience = () => {
           </div>
         </div>
 
-        {/* Témoignages */}
-        <div className="bg-gradient-to-r from-brand-green/10 to-brand-green-light/10 rounded-2xl p-8 mb-16">
-          <h3 className="text-2xl font-bold text-center mb-8 text-foreground">
-            Témoignages de nos clients
-          </h3>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Kouassi Jean",
-                company: "TechStart CI",
-                category: "Entrepreneur Débutant",
-                testimonial: "Grâce à Mon Conseiller Crédit, j'ai obtenu mon premier financement de 50M FCFA en 3 mois seulement. Un accompagnement exceptionnel !",
-                rating: 5
-              },
-              {
-                name: "Fatou Diallo",
-                company: "Diallo & Associés",
-                category: "PME en Croissance",
-                testimonial: "L'équipe nous a aidés à structurer notre expansion. Résultat : +200% de croissance en 2 ans.",
-                rating: 5
-              },
-              {
-                name: "Moussa Traoré",
-                company: "Groupe Traoré",
-                category: "Dirigeant Expérimenté",
-                testimonial: "Un coaching de haut niveau qui a transformé notre approche financière. ROI exceptionnel sur nos investissements.",
-                rating: 5
-              }
-            ].map((testimonial, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 shadow-lg">
-                <div className="flex items-center mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-                <p className="text-muted-foreground mb-4 italic">"{testimonial.testimonial}"</p>
-                <div>
-                  <p className="font-semibold text-foreground">{testimonial.name}</p>
-                  <p className="text-sm text-brand-green">{testimonial.company}</p>
-                  <p className="text-xs text-muted-foreground">{testimonial.category}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* CTA */}
         <div className="text-center">

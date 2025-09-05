@@ -135,19 +135,7 @@ const EnhancedContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact Info - Style de vos captures */}
           <div className="space-y-8">
-            {/* Image de la conseillère */}
-            <div className="relative">
-              <LazyImage
-                src="/team/contact-advisor.jpg"
-                alt="Conseillère Mon Conseiller Crédit"
-                className="w-full h-80 object-cover rounded-2xl shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl" />
-              <div className="absolute bottom-6 left-6 text-white">
-                <h3 className="text-xl font-bold mb-2">Notre Conseillère</h3>
-                <p className="text-sm opacity-90">Prête à vous accompagner</p>
-              </div>
-            </div>
+            
 
             {/* Informations de contact */}
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
@@ -353,44 +341,11 @@ const EnhancedContactSection = () => {
           </div>
         </div>
 
-        {/* Informations supplémentaires */}
-        <div className="mt-16 grid md:grid-cols-3 gap-8">
-          <div className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center">
-              <Clock className="h-8 w-8 text-white" />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-2">Horaires d'ouverture</h3>
-            <p className="text-gray-300">
-              Lundi - Vendredi<br />
-              8h00 - 18h00
-            </p>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center">
-              <MapPin className="h-8 w-8 text-white" />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-2">Localisation</h3>
-            <p className="text-gray-300">
-              Abidjan, Côte d'Ivoire<br />
-              Consultation sur rendez-vous
-            </p>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center">
-              <Calendar className="h-8 w-8 text-white" />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-2">Réponse rapide</h3>
-            <p className="text-gray-300">
-              Réponse sous 24h<br />
-              Consultation gratuite
-            </p>
-          </div>
-        </div>
+        
       </div>
     </section>
   );
 };
 
 export default EnhancedContactSection;
+lors

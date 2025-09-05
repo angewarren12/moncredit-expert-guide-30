@@ -45,13 +45,28 @@ const ModernHeader = () => {
           <div className="flex items-center">
             <button 
               onClick={() => navigateToPage('/')}
-              className="hover:opacity-80 transition-opacity"
+              className="hover:opacity-80 transition-opacity relative group"
             >
-              <img 
-                src="/LOG.png" 
-                alt="Mon Conseiller Crédit" 
-                className="w-24 h-24 lg:w-28 lg:h-28 object-contain"
-              />
+              {/* Fond blanc dégradé pour le logo - seulement sur la page d'accueil */}
+              {isHomePage && !isScrolled && (
+                <>
+                  <div className="absolute -inset-2 bg-gradient-to-br from-white/60 via-white/50 to-white/40 rounded-2xl blur-sm group-hover:blur-none transition-all duration-300"></div>
+                  <div className="absolute -inset-1 bg-gradient-to-br from-white/70 via-white/60 to-white/50 rounded-xl group-hover:from-white/80 group-hover:via-white/70 group-hover:to-white/60 transition-all duration-300"></div>
+                </>
+              )}
+              
+              {/* Logo avec padding pour le fond */}
+              <div className={`relative ${isHomePage && !isScrolled ? 'p-2 rounded-xl' : ''}`}>
+                <img 
+                  src="/LOG.png" 
+                  alt="Mon Conseiller Crédit" 
+                  className={`object-contain relative z-10 transition-all duration-300 ${
+                    isHomePage && !isScrolled 
+                      ? 'w-32 h-32 lg:w-36 lg:h-36' 
+                      : 'w-24 h-24 lg:w-28 lg:h-28'
+                  }`}
+                />
+              </div>
             </button>
           </div>
 
