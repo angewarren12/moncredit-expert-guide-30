@@ -97,13 +97,17 @@ const AccelerateHero = () => {
           muted={isMuted}
           loop
           playsInline
-          poster="/video-poster.jpg"
+          autoPlay
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
+          onError={(e) => console.error('Erreur vidéo:', e)}
         >
           <source src="/MONCONSEILLLERCREDIT.mp4" type="video/mp4" />
           Votre navigateur ne supporte pas la vidéo.
         </video>
+        
+        {/* Fallback Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-green via-brand-green-light to-brand-green" />
         
         {/* Overlay Gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
@@ -113,16 +117,6 @@ const AccelerateHero = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center text-white">
         <div className="max-w-6xl mx-auto">
-          {/* Logo et branding */}
-          <div className="flex items-center justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center shadow-2xl mr-4">
-              <span className="text-white font-bold text-3xl">M</span>
-            </div>
-            <div className="text-left">
-              <div className="text-2xl font-bold text-brand-green">Mon Conseiller Crédit</div>
-              <div className="text-sm opacity-90">Votre partenaire de confiance</div>
-            </div>
-          </div>
 
           {/* Main Headline - Style de votre image */}
           <div className="mb-8">
@@ -168,32 +162,32 @@ const AccelerateHero = () => {
 
           {/* Key Benefits - Style moderne */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group">
+            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <TrendingUp className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white">Rentabilité</h3>
-              <p className="text-white/90 text-lg leading-relaxed">
+              <h3 className="text-2xl font-bold mb-4 text-white text-center">Rentabilité</h3>
+              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
                 Optimisez vos revenus et développez des stratégies financières gagnantes pour maximiser votre profitabilité
               </p>
             </div>
             
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group">
+            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <Shield className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white">Bancabilité</h3>
-              <p className="text-white/90 text-lg leading-relaxed">
+              <h3 className="text-2xl font-bold mb-4 text-white text-center">Bancabilité</h3>
+              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
                 Structurez vos dossiers pour maximiser vos chances d'obtenir du financement auprès des institutions bancaires
               </p>
             </div>
             
-            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group">
+            <div className="backdrop-blur-md bg-white/10 rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 transform group min-h-[280px] flex flex-col">
               <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
                 <Target className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-white">Stratégie</h3>
-              <p className="text-white/90 text-lg leading-relaxed">
+              <h3 className="text-2xl font-bold mb-4 text-white text-center">Stratégie</h3>
+              <p className="text-white/90 text-lg leading-relaxed text-center flex-grow">
                 Développez une vision claire et des objectifs de croissance durables pour votre entreprise
               </p>
             </div>

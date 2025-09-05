@@ -40,14 +40,18 @@ const ModernHeader = () => {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-gradient-to-r from-brand-green to-brand-green-light flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-xl lg:text-2xl">M</span>
-            </div>
             <button 
               onClick={() => navigateToPage('/')}
-              className="font-bold text-lg lg:text-2xl text-brand-green hover:opacity-80 transition-opacity"
+              className="flex items-center space-x-3 hover:opacity-80 transition-opacity"
             >
-              MON CONSEILLER CRÉDIT
+              <img 
+                src="/LOG.png" 
+                alt="Mon Conseiller Crédit" 
+                className="w-12 h-12 lg:w-14 lg:h-14 object-contain"
+              />
+              <span className="font-bold text-lg lg:text-2xl text-brand-green">
+                MON CONSEILLER CRÉDIT
+              </span>
             </button>
           </div>
 
